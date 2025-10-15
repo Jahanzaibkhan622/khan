@@ -1,0 +1,271 @@
+/* --- Global Styles & Reset --- */
+:root {
+    --primary-color: #007BFF; /* Blue */
+    --secondary-color: #343A40; /* Dark Grey */
+    --background-color: #F8F9FA; /* Light Grey/Off-white */
+    --text-color: #333;
+    --card-background: #FFF;
+    --font-family: 'Arial', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    scroll-behavior: smooth;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+section {
+    padding: 60px 0;
+    text-align: center;
+}
+
+h2, h3, h4 {
+    margin-bottom: 20px;
+    color: var(--secondary-color);
+}
+
+/* --- Header & Navigation --- */
+header {
+    background-color: var(--secondary-color);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    display: block;
+    transition: background-color 0.3s;
+}
+
+nav ul li a:hover {
+    background-color: var(--primary-color);
+}
+
+/* --- Call to Action Button --- */
+.cta-button {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    margin-top: 20px;
+    transition: background-color 0.3s;
+}
+
+.cta-button:hover {
+    background-color: #0056b3;
+}
+
+/* --- Hero Section --- */
+.hero {
+    background: linear-gradient(to right, #e0eafc, #cfdef3); /* Light gradient */
+    padding: 100px 0;
+}
+
+.hero .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+}
+
+.hero-content {
+    max-width: 60%;
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 50%; /* Circular image */
+    border: 5px solid var(--primary-color);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* --- About & Contact Sections --- */
+.about, .contact {
+    background-color: white;
+}
+
+/* --- Skills Section --- */
+.skills {
+    background-color: var(--background-color);
+}
+
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.skill-item {
+    background-color: var(--card-background);
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+/* --- Projects Section --- */
+.projects {
+    background-color: white;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.project-card {
+    background-color: var(--card-background);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: left;
+    transition: transform 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.project-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.project-card h4 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+/* --- Contact Section --- */
+.social-links a {
+    color: var(--primary-color);
+    text-decoration: none;
+    margin: 0 10px;
+    font-weight: bold;
+}
+
+/* --- Footer --- */
+footer {
+    background-color: var(--secondary-color);
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* ====================================
+   RESPONSIVENESS (Media Queries) 📱
+   ==================================== */
+
+/* Tablet and smaller screens (Max-width: 768px) */
+@media (max-width: 768px) {
+    
+    /* Header/Navigation adjustments for better stacking */
+    header .container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .logo {
+        margin-bottom: 10px;
+    }
+
+    nav ul {
+        flex-direction: column; /* Stack navigation links vertically */
+        width: 100%;
+    }
+
+    nav ul li a {
+        padding: 10px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Hero Section Stacking */
+    .hero .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-content {
+        max-width: 100%; /* Use full width */
+        order: 2; /* Content below image */
+    }
+
+    .hero-image {
+        margin-bottom: 30px;
+        order: 1; /* Image above content */
+    }
+
+    .hero-image img {
+        width: 150px; /* Smaller image on mobile */
+        height: 150px;
+    }
+    
+    .projects-grid {
+        /* On smaller screens, the grid will naturally collapse to 1 column 
+           due to 'minmax(300px, 1fr)', but we ensure it never goes smaller. */
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile screens (Max-width: 480px) - Minor tweaks */
+@media (max-width: 480px) {
+    
+    .container {
+        width: 95%;
+    }
+
+    section {
+        padding: 40px 0;
+    }
+
+    .cta-button {
+        padding: 10px 20px;
+    }
+
+    /* Skills grid remains flexible, but this ensures good spacing */
+    .skills-grid {
+        gap: 8px;
+    }
+}
